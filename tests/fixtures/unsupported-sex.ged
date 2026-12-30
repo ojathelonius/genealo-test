@@ -1,0 +1,22 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME John /Example/
+1 SEX M
+0 @I2@ INDI
+1 NAME Jane /Example/
+1 SEX F
+0 @I3@ INDI
+1 NAME Alex /Example/
+1 SEX U
+0 @I4@ INDI
+1 NAME Child /Example/
+1 SEX M
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+0 TRLR

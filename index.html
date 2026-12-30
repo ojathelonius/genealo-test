@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f2" />
+    <meta name="description" content="A private, minimal family-tree viewer for local GEDCOM 5.5.1 files." />
+    <title>Genealo · Family tree viewer</title>
+  </head>
+  <body>
+    <main id="app" data-people-count="0" data-groups="0">
+      <header class="toolbar">
+        <div class="toolbar-group">
+          <div class="brand" aria-label="Genealo">
+            <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M14 8v5m-7 0h14M7 13v4m14-4v4M14 13v4" />
+              <circle cx="14" cy="5" r="3" />
+              <circle cx="7" cy="20" r="3" />
+              <circle cx="21" cy="20" r="3" />
+              <circle cx="14" cy="20" r="3" />
+            </svg>
+            <span>genealo</span>
+          </div>
+          <div id="file-status" class="file-status" aria-live="polite">Loading demo…</div>
+        </div>
+
+        <nav class="actions" aria-label="Family tree controls">
+          <button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+          <span id="zoom-level" class="zoom-level" aria-live="off">100%</span>
+          <button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+          <span class="action-divider" aria-hidden="true"></span>
+          <button id="fit-button" class="button" type="button" title="Fit the whole tree on screen">Fit</button>
+          <button id="demo-button" class="button" type="button">Demo</button>
+          <button id="open-button" class="button button--primary" type="button">Open .ged</button>
+        </nav>
+      </header>
+
+      <section id="message-region" class="message-region" aria-live="polite" hidden></section>
+      <section id="error-region" class="message-region message-region--error" aria-live="assertive" hidden></section>
+      <section id="tree-container" class="tree-container" aria-label="Family tree visualization"></section>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <div class="empty-card">
+          <h1 id="empty-title">No displayable people</h1>
+          <p id="empty-description">Every individual record was skipped. Review the warning details or open another GEDCOM file.</p>
+          <button id="empty-open-button" class="button button--primary" type="button">Open .ged</button>
+        </div>
+      </section>
+
+      <div id="loading" class="loading" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading family tree…</span>
+      </div>
+
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <div>Drop your <strong>.ged</strong> file to open it</div>
+      </div>
+
+      <input id="file-input" type="file" accept=".ged,text/plain" hidden />
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

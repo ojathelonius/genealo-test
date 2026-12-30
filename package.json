@@ -1,0 +1,27 @@
+{
+  "name": "genealo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimal local family-tree viewer for GEDCOM files.",
+  "homepage": "https://ojathelonius.github.io/genealo-test/",
+  "scripts": {
+    "dev": "vite --host localhost",
+    "build": "vite build",
+    "preview": "vite preview --host localhost",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "d3-dag": "^1.2.2",
+    "family-chart": "0.9.0",
+    "parse-gedcom": "2.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "vite": "^6.3.5",
+    "vitest": "^4.1.12"
+  }
+}
